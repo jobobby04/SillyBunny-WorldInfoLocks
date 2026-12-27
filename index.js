@@ -1451,6 +1451,12 @@ const init = ()=>{
         return;
     }
 
+    // The fork's .menu_button rule (style.css) and the WI editor's font rules outrank .fa-solid,
+    // leaving the icons as tofu glyphs; pin the icon font inline on each icon element.
+    const pinIcons = (root) => root.querySelectorAll('.fa-solid').forEach((el) => {
+        el.style.setProperty('font-family', '"Font Awesome 6 Free"', 'important');
+    });
+
     // Migrate existing presets to include world info settings
     migratePresetsToIncludeSettings();
 
@@ -1762,6 +1768,7 @@ const init = ()=>{
             }
             dom.append(actions);
         }
+        pinIcons(dom);
         // Park the bar at the top of the WI global settings submenu — the rebuilt editor's
         // detail view — so it shows only while that view is open. The moved #world_info_depth
         // control marks the view as mounted (it returns to the hidden classic block on close).
