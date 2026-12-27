@@ -1442,7 +1442,8 @@ function onChatChanged() {
 const init = ()=>{
     // Initialize i18n for STWIL (merge extension locales and apply)
     loadStwilLocale();
-    const container = document.querySelector('#WorldInfo > div > h3');
+    // SillyBunny's rebuilt WI editor hides the classic header row (the h3 anchor), so mount above the editor itself.
+    const container = document.querySelector('#WorldInfo');
     if (!container) {
         console.warn('STWIL: WorldInfo container not found, retrying in 500ms...');
         setTimeout(init, 500);
@@ -1457,6 +1458,8 @@ const init = ()=>{
     
     const dom = document.createElement('div'); {
         dom.classList.add('flex', 'flexAuto', 'flexFlowRow', 'alignItemsBaseline');
+        // SillyBunny mounts this row in #WorldInfo's flex column, where flexAuto would stretch it vertically.
+        dom.style.flex = '0 0 auto';
         dom.style.gap = '1em';
         dom.style.marginRight = '1em';
         dom.style.opacity = '0.25';
@@ -1758,7 +1761,7 @@ const init = ()=>{
             }
             dom.append(actions);
         }
-        container.insertAdjacentElement('afterend', dom);
+        container.insertAdjacentElement('afterbegin', dom);
     }
 
     // Initialize lock button state
