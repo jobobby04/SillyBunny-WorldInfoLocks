@@ -1442,7 +1442,8 @@ function onChatChanged() {
 const init = ()=>{
     // Initialize i18n for STWIL (merge extension locales and apply)
     loadStwilLocale();
-    // SillyBunny's rebuilt WI editor hides the classic header row (the h3 anchor), so mount above the editor itself.
+    // SillyBunny's rebuilt WI editor hides the classic header row (the h3 anchor), so the preset
+    // bar is parked by placeBar() at the top of the global settings submenu instead.
     const container = document.querySelector('#WorldInfo');
     if (!container) {
         console.warn('STWIL: WorldInfo container not found, retrying in 500ms...');
@@ -1761,7 +1762,28 @@ const init = ()=>{
             }
             dom.append(actions);
         }
-        container.insertAdjacentElement('afterbegin', dom);
+        // Park the bar at the top of the WI global settings submenu — the rebuilt editor's
+        // detail view — so it shows only while that view is open. The moved #world_info_depth
+        // control marks the view as mounted (it returns to the hidden classic block on close).
+        // Without the rebuilt editor (no detail view) the bar stays above the editor itself.
+        const placeBar = () => {
+            const detail = container.querySelector('.sb-wi-detail');
+            if (!detail) {
+                if (container.firstElementChild !== dom) {
+                    container.insertBefore(dom, container.firstChild);
+                }
+                return;
+            }
+            if (detail.querySelector('#world_info_depth')) {
+                if (detail.firstElementChild !== dom) {
+                    detail.insertBefore(dom, detail.firstChild);
+                }
+            } else if (dom.parentNode) {
+                dom.remove();
+            }
+        };
+        new MutationObserver(placeBar).observe(container, { childList: true, subtree: true });
+        placeBar();
     }
 
     // Initialize lock button state
