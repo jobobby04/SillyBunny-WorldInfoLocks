@@ -1766,7 +1766,9 @@ const init = ()=>{
 
     // Event listeners
     if (eventSource && event_types) {
-        eventSource.on(event_types.CHARACTER_SELECTED, onCharacterChanged);
+        if (event_types.CHARACTER_SELECTED) {
+            eventSource.on(event_types.CHARACTER_SELECTED, onCharacterChanged);
+        }
         eventSource.on(event_types.CHAT_CHANGED, onChatChanged);
         eventSource.on(event_types.CHAT_LOADED, () => {
             clearContextCache(); // Clear cache when chat loads
@@ -1777,6 +1779,15 @@ const init = ()=>{
             }, 500);
         });
     }
+
+    // SillyBunny has no character-selected event; watch the live name2 binding instead.
+    let lastCharacterName = name2;
+    setInterval(() => {
+        if (name2 !== lastCharacterName) {
+            lastCharacterName = name2;
+            onCharacterChanged();
+        }
+    }, 500);
 
     const sel = document.querySelector('#world_editor_select');
     if (!sel) {

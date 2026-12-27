@@ -1,5 +1,7 @@
 # 🌎 World Info Locks (A SillyTavern Extension)
 
+> **SillyBunny branch:** this branch is ported to [SillyBunny](https://github.com/SillyBunnyTeam/SillyBunny). Install from the `sillybunny-port` branch. SillyBunny has no `CHARACTER_SELECTED` event, so character switches are detected by watching the `name2` binding instead; everything else (presets, locks, WI settings application, `/wipreset`) works as upstream.
+
 World Info Locks is a comprehensive preset management system for SillyTavern's World Info functionality. Originally forked from [World Info Presets](https://github.com/LenAnderson/SillyTavern-WorldInfoPresets/), it has evolved into a powerful tool for managing lorebook configurations across different contexts.
 
 ![The ST World Info Locks Interface](https://github.com/aikohanasaki/imagehost/blob/main/STWIL.png)
